@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Covrion New Tab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #0a0a10 0%, #1a1a2e 50%, #16213e 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Ambient glow behind the logo */
+        .glow-circle {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(108, 99, 255, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -60%);
+            z-index: 0;
+        }
+
+        #logo-container {
+            z-index: 1;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 72px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            background: linear-gradient(180deg, #ffffff 0%, #6c63ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(108, 99, 255, 0.3);
+            margin: 0;
+        }
+
+        p {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* Big beautiful search bar */
+        #home-search-container {
+            z-index: 1;
+            width: 100%;
+            max-width: 550px;
+            position: relative;
+        }
+
+        #home-search {
+            width: 100%;
+            padding: 20px 24px 20px 60px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        #home-search::placeholder { color: rgba(255,255,255,0.3); }
+
+        #home-search:focus {
+            border-color: rgba(108, 99, 255, 0.8);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 30px rgba(108, 99, 255, 0.2);
+        }
+
+        /* Search Icon */
+        #home-search-icon {
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            fill: rgba(255,255,255,0.3);
+            transition: fill 0.3s ease;
+        }
+
+        #home-search:focus ~ #home-search-icon { fill: #6c63ff; }
+
+    </style>
+</head>
+<body>
+
+    <div class="glow-circle"></div>
+
+    <div id="logo-container">
+        <h1>COVRION</h1>
+        <p>Browse Unrestricted</p>
+    </div>
+
+    <div id="home-search-container">
+        <input type="text" id="home-search" placeholder="Search the web securely...">
+        <svg id="home-search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    </div>
+
+    <script>
+        const homeSearch = document.getElementById('home-search');
+
+        homeSearch.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && homeSearch.value.trim()) {
+                // Send the search query up to the parent window (app.js)
+                window.parent.postMessage({ 
+                    type: 'COVRION_HOME_SEARCH', 
+                    query: homeSearch.value.trim() 
+                }, '*');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "covrion",
+  "version": "1.0.0",
+  "description": "oky im not gonna quit ig",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viroda1/covrion.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/viroda1/covrion/issues"
+  },
+  "homepage": "https://github.com/viroda1/covrion#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
